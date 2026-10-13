@@ -33,47 +33,33 @@ public class Main extends Application {
         FinanceManager manager = new FinanceManager();
         // TEXT
         Label balanceAmount = new Label("$0.00");
-        balanceAmount.setStyle("-fx-text-fill: #ffffff;");
         balanceAmount.setFont(mozillaTextBold(16));
 
         Label headingOne = new Label("TRANSACTIONS");
-        headingOne.setStyle("-fx-text-fill: #ffffff;");
         headingOne.setFont(mozillaTextBold(18));
        
         Label headingTwo = new Label("ENTER A NEW TRANSACTION");
-        headingTwo.setStyle("-fx-text-fill: #ffffff;");
         headingTwo.setFont(mozillaTextBold(18));
 
         Label balanceLabel = new Label("CURRENT BALANCE");
-        balanceLabel.setStyle("-fx-text-fill: #ffffff;");
         balanceLabel.setFont(mozillaTextBold(12));
 
         Label amountLabel = new Label("Amount *");
-        amountLabel.setStyle("-fx-text-fill: #ffffff;");
         amountLabel.setFont(mozillaTextRegular(14));
 
         Label typeLabel = new Label("Type *");
-        typeLabel.setStyle("-fx-text-fill: #ffffff;");
         typeLabel.setFont(mozillaTextRegular(14));
 
         Label categoryLabel = new Label("Category *");
-        categoryLabel.setStyle("-fx-text-fill: #ffffff;");
         categoryLabel.setFont(mozillaTextRegular(14));
 
         Label descriptionLabel = new Label("Description *");
-        descriptionLabel.setStyle("-fx-text-fill: #ffffff;");
         descriptionLabel.setFont(mozillaTextRegular(14));
 
         // INPUTS
         TextField filterCategoryField = new TextField();
         filterCategoryField.setPromptText("Filter by category");
         filterCategoryField.setPrefWidth(160);
-        filterCategoryField.setStyle(
-            "-fx-background-radius: 4;" +
-            "-fx-border-radius: 4;" +
-            "-fx-background-color: #ececec;" +
-            "-fx-padding: 7 8;"
-        );
         filterCategoryField.setFont(mozillaTextRegular(11));
         filterCategoryField.textProperty().addListener((obs, oldValue, newValue) -> {
             if (!newValue.matches("[a-zA-Z\s]*")) {
@@ -84,12 +70,6 @@ public class Main extends Application {
         TextField filterAmountField = new TextField();
         filterAmountField.setPromptText("Filter by amount");
         filterAmountField.setPrefWidth(160);
-        filterAmountField.setStyle(
-            "-fx-background-radius: 4;" +
-            "-fx-border-radius: 4;" +
-            "-fx-background-color: #ececec;" +
-            "-fx-padding: 7 8;"
-        );
         filterAmountField.setFont(mozillaTextRegular(11));
         filterAmountField.textProperty().addListener((obs, oldValue, newValue) -> {
             if (!newValue.matches("\\d*(\\.\\d{0,2})?")) {
@@ -100,12 +80,6 @@ public class Main extends Application {
         TextField amountField = new TextField();
         amountField.setPromptText("0.00");
         amountField.setMaxWidth(380);
-        amountField.setStyle(
-            "-fx-background-radius: 4;" +
-            "-fx-border-radius: 4;" +
-            "-fx-background-color: #ececec;" +
-            "-fx-padding: 7 8;"
-        );
         amountField.setFont(mozillaTextRegular(11));
         amountField.textProperty().addListener((obs, oldValue, newValue) -> {
             if (!newValue.matches("\\d*(\\.\\d{0,2})?")) {
@@ -138,12 +112,6 @@ public class Main extends Application {
             "e.g. Groceries, books, transportation"
         );
         descriptionField.setMaxWidth(380);
-        descriptionField.setStyle(
-            "-fx-background-radius: 4;" +
-            "-fx-border-radius: 4;" +
-            "-fx-background-color: #ececec;" +
-            "-fx-padding: 7 8;"
-        );
         descriptionField.setFont(mozillaTextRegular(11));
 
         // COMBOBOX
@@ -167,47 +135,30 @@ public class Main extends Application {
         inequalityDropDown.setValue("Exactly");
 
         // BUTTONS 
-        String viewButtonDefaultStyle = 
-            "-fx-background-radius: 14;" + 
-            "-fx-border-radius: 14;" + 
-            "-fx-background-color: #26a5ea;" +
-            "-fx-text-fill: #ffffff;"  +
-            "-fx-padding: 7 18;"
-        ;
-
-        String viewButtonActiveStyle = 
-            "-fx-background-radius: 14;" + 
-            "-fx-border-radius: 14;" + 
-            "-fx-background-color: #0072b1;" +
-            "-fx-text-fill: #ffffff;"  +
-            "-fx-padding: 7 18;"
-        ;
-
         Button viewAllButton = new Button("All");
-        viewAllButton.setStyle(viewButtonActiveStyle);
+        viewAllButton.getStyleClass().add("view-btn");
         viewAllButton.setFont(mozillaTextBold(12));
 
         Button viewIncomeButton = new Button("Income");
-        viewIncomeButton.setStyle(viewButtonDefaultStyle);
+        viewIncomeButton.getStyleClass().add("view-btn");
         viewIncomeButton.setFont(mozillaTextRegular(12));
 
         Button viewExpenseButton = new Button("Expense");
-        viewExpenseButton.setStyle(viewButtonDefaultStyle);
+        viewExpenseButton.getStyleClass().add("view-btn");
         viewExpenseButton.setFont(mozillaTextRegular(12));
 
-        // 
         viewAllButton.setOnAction(event -> {
             manager.filterTransactionsByType(
                 viewAllButton.getText()
             );
             viewAllButton.setFont(mozillaTextBold(12));
-            viewAllButton.setStyle(viewButtonActiveStyle);
+            viewAllButton.getStyleClass().add("active");
 
             viewExpenseButton.setFont(mozillaTextRegular(12));
-            viewExpenseButton.setStyle(viewButtonDefaultStyle);
+            viewExpenseButton.getStyleClass().remove("active");
             
             viewIncomeButton.setFont(mozillaTextRegular(12));
-            viewIncomeButton.setStyle(viewButtonDefaultStyle);
+            viewIncomeButton.getStyleClass().remove("active");
         });
 
         viewExpenseButton.setOnAction(event -> {
@@ -215,37 +166,31 @@ public class Main extends Application {
                 viewExpenseButton.getText()
             );
             viewExpenseButton.setFont(mozillaTextBold(12));
-            viewExpenseButton.setStyle(viewButtonActiveStyle);
+            viewExpenseButton.getStyleClass().add("active");
 
             viewAllButton.setFont(mozillaTextRegular(12));
-            viewAllButton.setStyle(viewButtonDefaultStyle);
+            viewAllButton.getStyleClass().remove("active");
 
             viewIncomeButton.setFont(mozillaTextRegular(12));
-            viewIncomeButton.setStyle(viewButtonDefaultStyle);
+            viewIncomeButton.getStyleClass().remove("active");
         });
 
         viewIncomeButton.setOnAction(event -> {
             manager.filterTransactionsByType(
                 viewIncomeButton.getText()
             );
-            viewIncomeButton.setStyle(viewButtonActiveStyle);
             viewIncomeButton.setFont(mozillaTextBold(12));
+            viewIncomeButton.getStyleClass().add("active");
 
             viewAllButton.setFont(mozillaTextRegular(12));
-            viewAllButton.setStyle(viewButtonDefaultStyle);
+            viewAllButton.getStyleClass().remove("active");
 
             viewExpenseButton.setFont(mozillaTextRegular(12));
-            viewExpenseButton.setStyle(viewButtonDefaultStyle);
+            viewExpenseButton.getStyleClass().remove("active");
         });
 
         Button searchButton = new Button("Search");
-        searchButton.setStyle(
-            "-fx-background-radius: 4;" + 
-            "-fx-border-radius: 4;" + 
-            "-fx-background-color: #377550;" +
-            "-fx-text-fill: #ffffff;" +
-            "-fx-padding: 6 20;"
-        );
+        searchButton.getStyleClass().add("search-btn");
         searchButton.setFont(mozillaTextBold(12));
         searchButton.setOnAction(event -> {
             String category = filterCategoryField.getText().trim();
@@ -264,29 +209,14 @@ public class Main extends Application {
 
         RadioButton incomeRadioButton = new RadioButton("Income");
         incomeRadioButton.setToggleGroup(transactionTypeGroup);
-        incomeRadioButton.setStyle(
-            "-fx-text-fill: #ffffff;" +
-            "-fx-border-width: 1;" + 
-            "-fx-border-color: #ececec;" +
-            "-fx-padding:  7 26 7 8;" +
-            "-fx-background-radius: 4;" +
-            "-fx-border-radius: 4;"
-        );
+        incomeRadioButton.getStyleClass().add("income-btn");
         incomeRadioButton.setFont(mozillaTextRegular(12));
 
         RadioButton expenseRadioButton = new RadioButton("Expense");
+        expenseRadioButton.getStyleClass().add("expense-btn");
         expenseRadioButton.setToggleGroup(transactionTypeGroup);
-        expenseRadioButton.setStyle(
-            "-fx-text-fill: #ffffff;" +
-            "-fx-border-width: 1;" + 
-            "-fx-border-color: #ececec;" +
-            "-fx-padding:  7 26 7 8;" +
-            "-fx-background-radius: 4;" +
-            "-fx-border-radius: 4;"
-        );
         expenseRadioButton.setFont(mozillaTextRegular(12));
         
-        // 
         transactionTypeGroup.selectedToggleProperty().addListener((obs, oldValue, newValue) -> {
             categoryDropDown.getItems().clear();
             if (newValue == incomeRadioButton) {
@@ -320,13 +250,7 @@ public class Main extends Application {
         );
 
         Button insertButton = new Button("Insert");
-        insertButton.setStyle(
-            "-fx-background-radius: 4;" + 
-            "-fx-border-radius: 4;" + 
-            "-fx-background-color: #e57e00;" +
-            "-fx-text-fill: #ffffff;" +
-            "-fx-padding: 6 20;"
-        );
+        insertButton.getStyleClass().add("insert-btn");
         insertButton.setFont(mozillaTextBold(12));
         insertButton.disableProperty().bind(
             amountField.textProperty().isEmpty()
@@ -396,11 +320,7 @@ public class Main extends Application {
         });
 
         Button clearFormButton = new Button("Clear Form");
-        clearFormButton.setStyle(
-            "-fx-background-color: transparent;" +
-            "-fx-text-fill: #ffffff;" + 
-            "-fx-padding: 6 0;"
-        );
+        clearFormButton.getStyleClass().add("clear-btn");
         clearFormButton.setFont(mozillaTextBold(12));
         clearFormButton.setOnAction(event -> {
             manager.hideStatusMessage();
@@ -490,7 +410,9 @@ public class Main extends Application {
         String balanceStr = String.format("$%.2f", balance);
         balanceAmount.setText(balanceStr);
 
-        stage.setScene(new Scene(root, WIDTH, HEIGHT));
+        Scene scene = new Scene(root, WIDTH, HEIGHT);
+        stage.setScene(scene);
+        scene.getStylesheets().add(this.getClass().getResource("css/styles.css").toExternalForm());
         stage.setTitle("Finance Manager");
         stage.show();
     }
